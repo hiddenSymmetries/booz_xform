@@ -21,7 +21,9 @@ transformation to Boozer coordinates)")
 Read input information from a VMEC ``wout*.nc`` file.
 
 :param filename: The full name of the file to load.
-:param flux: If true, the poloidal flux is read. (Defaults to false)
+:param flux: If true, also read the toroidal flux, its derivative, the poloidal
+  flux and the pressure, which write_boozmn() then stores in ``phi_b``, ``phip_b``,
+  ``chi_b`` and ``pres_b``. If false, these four are written as zeros. (Defaults to false)
 )",
 	 "filename"_a,
      "flux"_a=false)

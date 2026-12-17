@@ -63,9 +63,10 @@ Thus,
 .. note:: In Hirshman's note "Transformation from VMEC to Boozer coordinates", the angle difference
 	  is defined as :math:`p = \zeta_B - \zeta_0`. However in the fortran ``booz_xform`` code,
 	  a minus sign appears on line 83 of ``boozer.f`` that reverses the sign, so the ``p`` quantity
-	  saved in ``boozmn_*.nc`` files is in fact :math:`\zeta_0 - \zeta_B`. In the C++/python ``booz_xform``
-	  code, the sign convention :math:`\nu = \zeta_B - \zeta_0` is used consistently throughout the
-	  code and output files.
+	  saved in ``boozmn_*.nc`` files is in fact :math:`\zeta_0 - \zeta_B`. The C++/python ``booz_xform``
+	  code uses :math:`\nu = \zeta_B - \zeta_0` internally, but writes and reads ``pmns_b`` and ``pmnc_b``
+	  in the Fortran convention :math:`\zeta_0 - \zeta_B = -\nu`, so ``boozmn_*.nc`` files of both
+	  codes are interchangeable.
 
 Plugging :eq:`angle_diff`-:eq:`theta_diff` into the covariant Boozer representation :eq:`Boozer` gives
 
