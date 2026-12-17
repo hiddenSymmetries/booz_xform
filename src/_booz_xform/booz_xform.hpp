@@ -420,6 +420,9 @@ namespace booz_xform {
      * This method also calls init_from_vmec().
      *
      * @param[in] filename The name of the VMEC wout file to load
+     * @param[in] flux If true, also read the toroidal flux, its derivative,
+     *   the poloidal flux and the pressure, which write_boozmn() stores in
+     *   phi_b, phip_b, chi_b and pres_b. If false, these are written as zeros.
      */
     void read_wout(std::string filename, bool flux=false);
 
