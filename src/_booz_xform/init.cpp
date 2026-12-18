@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <string>
 #include <iostream>
 #include <iomanip>
 #include <cassert>
@@ -143,6 +145,15 @@ void Booz_xform::init() {
   std::cout << std::setprecision(15) << "sinn:" << std::endl << sinn << std::endl;
   */
   ns_b = compute_surfs.size();
+  // Indices run over the ns_in half-grid surfaces from 0. A Fortran in_booz
+  // list counts from 2 and would otherwise read past s_in.
+  for (j = 0; j < ns_b; j++) {
+    if (compute_surfs[j] < 0 || compute_surfs[j] >= ns_in) {
+      throw std::runtime_error("compute_surfs holds " + std::to_string(compute_surfs[j])
+                               + ", outside the half-grid surfaces 0 to "
+                               + std::to_string(ns_in - 1));
+    }
+  }
   s_b.resize(ns_b);
   for (j = 0; j < ns_b; j++) s_b[j] = s_in[compute_surfs[j]];
   Boozer_I.setZero(ns_b);
