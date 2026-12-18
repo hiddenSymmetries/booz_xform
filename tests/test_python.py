@@ -19,6 +19,14 @@ class MainTest(unittest.TestCase):
         b.compute_surfs = [10, 15]
         np.testing.assert_allclose(b.compute_surfs, [10, 15])
 
+    def test_compute_surfs_out_of_range(self):
+        """An index past the last half-grid surface is rejected."""
+        b = Booz_xform()
+        b.read_wout(os.path.join(TEST_DIR, 'wout_circular_tokamak.nc'))
+        b.compute_surfs = [0, b.ns_in]
+        with self.assertRaises(RuntimeError):
+            b.run()
+
     def test_omp_max_threads(self):
         """The C++ side of the code should always see at least 1 thread."""
         self.assertGreater(omp_max_threads(), 0)
