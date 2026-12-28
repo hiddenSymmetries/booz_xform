@@ -9,6 +9,7 @@ void Booz_xform::defaults() {
   mboz = 16;
   nboz = 16;
   aspect = 0;
+  radial_current_drift = 0;
 }
 
 Booz_xform::Booz_xform() {

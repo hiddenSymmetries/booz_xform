@@ -94,6 +94,15 @@ void Booz_xform::init_from_vmec(int ns,
 
   // Done with validation.
 
+  radial_current_drift = compute_radial_current_drift(iotas, rmnc0, rmns0, zmnc0, zmns0,
+						      lmnc0, lmns0);
+  if (verbose > 0 && radial_current_drift > 0.01) {
+    std::cout << "WARNING: the equilibrium has a radial current that changes the radial drift of"
+	      << " guiding centers by " << 100 * radial_current_drift << " % of the grad-B drift."
+	      << " bsubumnc and bsubvmnc hide it. Solve the equilibrium with more Fourier"
+	      << " modes." << std::endl;
+  }
+
   iota.resize(ns_in);
   for (j = 0; j < ns_in; j++)  {
       iota[j] = iotas[j + 1];

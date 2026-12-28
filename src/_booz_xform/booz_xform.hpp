@@ -266,6 +266,14 @@ namespace booz_xform {
      */
     boozfloat toroidal_flux;
 
+    /** (output of read_wout() and init_from_vmec()) Radial drift of guiding
+        centers by the radial current that a truncated lambda leaves in the
+        equilibrium, relative to the grad-B drift, as root mean square over
+        the volume. bsubumnc and bsubvmnc do not show this current, because
+        they are low-pass filtered.
+    */
+    boozfloat radial_current_drift;
+
     // End of the inputs. Now come the outputs.
 
     /** (output) Number of surfaces on which the transformation is
@@ -451,6 +459,15 @@ namespace booz_xform {
       Vector& chi=defaultInitPtr,
       Vector& pres=defaultInitPtr,
       Vector& phi=defaultInitPtr);
+
+    /** Compute radial_current_drift from the arrays of a VMEC wout file. */
+    boozfloat compute_radial_current_drift(const Vector& iotas,
+                                           const Matrix& rmnc,
+                                           const Matrix& rmns,
+                                           const Matrix& zmnc,
+                                           const Matrix& zmns,
+                                           const Matrix& lmnc,
+                                           const Matrix& lmns) const;
 
     //! Carry out the transformation calculation
     /**
