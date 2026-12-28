@@ -291,6 +291,13 @@ equilibrium to booz_xform output files.)")
 
     // End of inputs. Now come the outputs.
 
+    .def_readonly("radial_current_drift", &Booz_xform::radial_current_drift, R"(
+(float, output of read_wout() and init_from_vmec()) Radial drift of
+guiding centers by the radial current that a truncated lambda leaves
+in the equilibrium, relative to the grad-B drift, as root mean square
+over the volume. bsubumnc and bsubvmnc do not show this current,
+because they are low-pass filtered.)")
+
     .def_readonly("ns_b", &Booz_xform::ns_b, R"(
 (int, output) Number of flux surfaces on which output data are
 available.)")

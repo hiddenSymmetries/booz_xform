@@ -19,6 +19,18 @@ class MainTest(unittest.TestCase):
         b.compute_surfs = [10, 15]
         np.testing.assert_allclose(b.compute_surfs, [10, 15])
 
+    def test_radial_current_drift(self):
+        """Compare with values from an independent code, libneo 88465e6
+        (radial_current_drift in equilibrium_consistency.f90), which
+        splines the full-grid quantities and samples other surfaces."""
+        for name, expected in [('li383_1.4m', 0.1064),
+                               ('up_down_asymmetric_tokamak', 0.01746)]:
+            b = Booz_xform()
+            b.read_wout(os.path.join(TEST_DIR, 'wout_' + name + '.nc'))
+            np.testing.assert_allclose(b.radial_current_drift, expected, rtol=0.05)
+        b.read_wout(os.path.join(TEST_DIR, 'wout_circular_tokamak.nc'))
+        self.assertLess(b.radial_current_drift, 1e-3)
+
     def test_omp_max_threads(self):
         """The C++ side of the code should always see at least 1 thread."""
         self.assertGreater(omp_max_threads(), 0)
